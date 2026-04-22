@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>桂韵智绘：桂林非遗与山水文化 AI 创意生成平台</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4F46E5',
+                        secondary: '#F59E0B',
+                        accent: '#10B981',
+                        dark: '#1F2937',
+                        light: '#F3F4F6',
+                        'guilin-green': '#059669',
+                        'guilin-blue': '#2563EB',
+                        'guilin-red': '#DC2626',
+                        'guilin-yellow': '#D97706'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-in-out',
+                        'slide-up': 'slideUp 0.5s ease-in-out',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            }
+            .card-hover {
+                @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+            }
+            .btn-primary {
+                @apply bg-primary text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-all duration-300 shadow-md hover:shadow-lg;
+            }
+            .btn-secondary {
+                @apply bg-secondary text-white px-6 py-2 rounded-lg hover:bg-opacity-90 transition-all duration-300 shadow-md hover:shadow-lg;
+            }
+            .btn-outline {
+                @apply border border-primary text-primary px-6 py-2 rounded-lg hover:bg-primary hover:text-white transition-all duration-300;
+            }
+            .input-primary {
+                @apply border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300;
+            }
+            .card {
+                @apply bg-white rounded-xl shadow-md overflow-hidden;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-10 h-10 bg-gradient-to-br from-guilin-green to-guilin-blue rounded-lg flex items-center justify-center">
+                    <i class="fa fa-paint-brush text-white text-xl"></i>
+                </div>
+                <span class="text-xl font-bold text-dark">桂韵智绘</span>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#ai-generation" class="text-gray-700 hover:text-primary transition-colors">AI创意生成</a>
+                <a href="#cultural-knowledge" class="text-gray-700 hover:text-primary transition-colors">文化知识科普</a>
+                <a href="#community" class="text-gray-700 hover:text-primary transition-colors">作品社区</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button class="btn-outline hidden md:block">登录</button>
+                <button class="btn-primary">开始创作</button>
+                <button class="md:hidden text-gray-700" id="mobile-menu-button">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- 移动端菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200 animate-fade-in">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="text-gray-700 hover:text-primary py-2 transition-colors">首页</a>
+                <a href="#ai-generation" class="text-gray-700 hover:text-primary py-2 transition-colors">AI创意生成</a>
+                <a href="#cultural-knowledge" class="text-gray-700 hover:text-primary py-2 transition-colors">文化知识科普</a>
+                <a href="#community" class="text-gray-700 hover:text-primary py-2 transition-colors">作品社区</a>
+                <a href="#" class="text-gray-700 hover:text-primary py-2 transition-colors">登录</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative bg-gradient-to-br from-guilin-green via-guilin-blue to-guilin-blue py-20 md:py-32 overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute inset-0 bg-[url('https://p3-doubao-search-sign.byteimg.com/labis/14a916e795c8927b286a481385e2d4a8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=HZBeopYLyrokvIFtKHK1gJP%2FQlQ%3D')] bg-cover bg-center"></div>
+        </div>
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-3xl mx-auto text-center text-white">
+                <h1 class="text-4xl md:text-6xl font-bold mb-6 text-shadow animate-fade-in">
+                    桂韵智绘
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 animate-slide-up">
+                    用AI技术赋能桂林本土文化，让传统文化以更年轻、更具创意的形式传播
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-slide-up" style="animation-delay: 0.2s;">
+                    <a href="#ai-generation" class="btn-primary text-lg">
+                        <i class="fa fa-magic mr-2"></i>开始创作
+                    </a>
+                    <a href="#cultural-knowledge" class="bg-white text-guilin-blue px-6 py-3 rounded-lg hover:bg-opacity-90 transition-all duration-300 shadow-md hover:shadow-lg text-lg">
+                        <i class="fa fa-book mr-2"></i>了解文化
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-white to-transparent"></div>
+    </section>
+
+    <!-- 文化元素展示 -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">桂林文化元素</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 壮锦 -->
+                <div class="card card-hover animate-fade-in">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/14a916e795c8927b286a481385e2d4a8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=HZBeopYLyrokvIFtKHK1gJP%2FQlQ%3D" alt="壮锦纹样" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">壮锦纹样</h3>
+                        <p class="text-gray-600">壮族传统手工艺织品，色彩鲜艳，图案精美，展现壮族人民的智慧和文化。</p>
+                    </div>
+                </div>
+                
+                <!-- 漓江山水 -->
+                <div class="card card-hover animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/mosaic-legacy/6c2c0003a5d0468f8343~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=NDhhgagbe8ysgQuYT%2B2LLIknMoM%3D" alt="漓江山水" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">漓江山水</h3>
+                        <p class="text-gray-600">桂林山水甲天下，漓江风光如诗如画，是中国传统山水画的灵感源泉。</p>
+                    </div>
+                </div>
+                
+                <!-- 桂林米粉 -->
+                <div class="card card-hover animate-fade-in" style="animation-delay: 0.2s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/b08847ebc991c5c75138fd60101bcb2b~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=vW1qZ5mXNLIGG2JfU92eyvw24IU%3D" alt="桂林米粉" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">桂林米粉</h3>
+                        <p class="text-gray-600">桂林特色美食，历史悠久，口感独特，是桂林饮食文化的代表。</p>
+                    </div>
+                </div>
+                
+                <!-- 刘三姐歌谣 -->
+                <div class="card card-hover animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/42a7b39c3e4c3d0b71715daa4a500cb6~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354053&x-signature=6phLu05PNyiGfxdlYzrzc85FkVU%3D" alt="刘三姐歌谣" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">刘三姐歌谣</h3>
+                        <p class="text-gray-600">壮族民间传统音乐，以歌传情，以歌会友，展现壮族人民的浪漫情怀。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI创意生成 -->
+    <section id="ai-generation" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">AI创意生成</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">输入关键词，让AI为您生成独特的桂林文化创意作品，包括文创设计图、配套文案和短视频脚本</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="card p-6 md:p-8 shadow-lg">
+                    <div class="mb-6">
+                        <label for="creative-input" class="block text-gray-700 font-medium mb-2">创意关键词</label>
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <input type="text" id="creative-input" class="input-primary flex-grow" placeholder="例如：壮锦纹样 + 现代T恤，漓江山水 + 赛博朋克，刘三姐歌谣 + 歌词改编">
+                            <button id="generate-btn" class="btn-primary whitespace-nowrap">
+                                <i class="fa fa-magic mr-2"></i>生成创意
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">创意类型</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 creative-type active" data-type="design">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-paint-brush text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">文创设计图</h4>
+                                        <p class="text-sm text-gray-500">服饰、海报、手账等</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 creative-type" data-type="copywriting">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-pencil text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">配套文案</h4>
+                                        <p class="text-sm text-gray-500">宣传语、描述文字等</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="border border-gray-200 rounded-lg p-4 cursor-pointer hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 creative-type" data-type="script">
+                                <div class="flex items-center">
+                                    <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-video-camera text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">短视频脚本</h4>
+                                        <p class="text-sm text-gray-500">用于展示成品</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">文化元素</label>
+                        <div class="flex flex-wrap gap-3">
+                            <button class="px-4 py-2 rounded-full bg-guilin-green bg-opacity-10 text-guilin-green hover:bg-opacity-20 transition-all duration-300 cultural-element active" data-element="zhuangjin">壮锦纹样</button>
+                            <button class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 cultural-element" data-element="lijiang">漓江山水</button>
+                            <button class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 cultural-element" data-element="mifen">桂林米粉</button>
+                            <button class="px-4 py-2 rounded-full bg-gray-100 text-gray-700 hover:bg-gray-200 transition-all duration-300 cultural-element" data-element="liusanjie">刘三姐歌谣</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 生成结果 -->
+                <div id="generation-result" class="mt-8 hidden">
+                    <div class="card overflow-hidden">
+                        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+                            <h3 class="font-bold text-lg">生成结果</h3>
+                            <div class="flex space-x-3">
+                                <button class="text-gray-600 hover:text-primary transition-colors" id="share-btn">
+                                    <i class="fa fa-share-alt"></i>
+                                </button>
+                                <button class="text-gray-600 hover:text-primary transition-colors" id="save-btn">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <!-- 设计图结果 -->
+                            <div id="design-result" class="result-type active">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <img id="generated-image" src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/468d58ce678f4fe080e2f4406481a429~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394073&x-signature=gnwmHn4wFzNtD6LUyer17pZpneM%3D" alt="生成的设计图" class="w-full h-auto rounded-lg shadow-md">
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-lg mb-3">壮锦纹样现代T恤设计</h4>
+                                        <p class="text-gray-600 mb-4">
+                                            这款T恤设计融合了传统壮锦的菱形几何纹样与现代时尚元素，采用黑色底色突出鲜艳的壮锦图案。图案中心是一个大型菱形花纹，周围环绕着传统的壮族图腾元素，包括鸟类和花卉图案。色彩上采用了壮锦经典的红、橙、黄、蓝等鲜艳色调，展现出浓郁的民族特色。
+                                        </p>
+                                        <div class="mb-4">
+                                            <h5 class="font-medium mb-2">设计亮点</h5>
+                                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                                <li>传统壮锦纹样与现代服饰完美融合</li>
+                                                <li>保留壮锦经典配色，鲜艳而不俗气</li>
+                                                <li>图案布局平衡，适合各种体型穿着</li>
+                                                <li>高品质面料，舒适透气</li>
+                                            </ul>
+                                        </div>
+                                        <div class="flex flex-wrap gap-3">
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">壮锦</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">T恤</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">时尚</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">民族风</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 文案结果 -->
+                            <div id="copywriting-result" class="result-type hidden">
+                                <div class="prose max-w-none">
+                                    <h4 class="font-bold text-lg mb-3">壮锦文化T恤宣传文案</h4>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">主标题</h5>
+                                        <p class="text-xl font-bold text-guilin-green">"千年壮锦，织就时尚新章"</p>
+                                    </div>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">副标题</h5>
+                                        <p class="text-lg">"传统工艺与现代设计的完美融合，每一件都是文化的传承"</p>
+                                    </div>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">产品描述</h5>
+                                        <p class="text-gray-600">
+                                            这款壮锦纹样T恤，将广西壮族千年传统工艺与现代时尚设计相结合，每一针每一线都承载着深厚的文化底蕴。精选优质面料，舒适透气，适合日常穿着。独特的壮锦图案采用环保染料印制，色彩鲜艳持久，不易褪色。无论是搭配牛仔裤还是休闲裤，都能展现出独特的民族风情和时尚品味。
+                                        </p>
+                                        <p class="text-gray-600 mt-3">
+                                            穿上它，不仅是一种时尚表达，更是对传统文化的传承与弘扬。让我们一起，用现代的方式，讲述古老的故事。
+                                        </p>
+                                    </div>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">关键词标签</h5>
+                                        <div class="flex flex-wrap gap-3">
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#壮锦文化</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#民族时尚</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#文化传承</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#舒适透气</span>
+                                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#环保染料</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- 脚本结果 -->
+                            <div id="script-result" class="result-type hidden">
+                                <div class="prose max-w-none">
+                                    <h4 class="font-bold text-lg mb-3">壮锦T恤短视频脚本</h4>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">基本信息</h5>
+                                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                            <li>时长：30秒</li>
+                                            <li>风格：时尚、文化、传承</li>
+                                            <li>色调：鲜艳的壮锦配色，以红、橙、黄、蓝为主</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">分镜脚本</h5>
+                                        <table class="min-w-full border border-gray-200">
+                                            <thead>
+                                                <tr class="bg-gray-50">
+                                                    <th class="border border-gray-200 px-4 py-2 text-left">镜头</th>
+                                                    <th class="border border-gray-200 px-4 py-2 text-left">画面内容</th>
+                                                    <th class="border border-gray-200 px-4 py-2 text-left">旁白/音乐</th>
+                                                    <th class="border border-gray-200 px-4 py-2 text-left">时长</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="border border-gray-200 px-4 py-2">1</td>
+                                                    <td class="border border-gray-200 px-4 py-2">特写：传统壮锦织物的细节纹理</td>
+                                                    <td class="border border-gray-200 px-4 py-2">壮族传统音乐前奏</td>
+                                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border border-gray-200 px-4 py-2">2</td>
+                                                    <td class="border border-gray-200 px-4 py-2">过渡：壮锦图案幻化为T恤设计图</td>
+                                                    <td class="border border-gray-200 px-4 py-2">"千年壮锦，织就时尚新章"</td>
+                                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border border-gray-200 px-4 py-2">3</td>
+                                                    <td class="border border-gray-200 px-4 py-2">模特穿着壮锦T恤走秀</td>
+                                                    <td class="border border-gray-200 px-4 py-2">"传统工艺与现代设计的完美融合"</td>
+                                                    <td class="border border-gray-200 px-4 py-2">10秒</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border border-gray-200 px-4 py-2">4</td>
+                                                    <td class="border border-gray-200 px-4 py-2">特写：T恤细节和面料质感</td>
+                                                    <td class="border border-gray-200 px-4 py-2">"每一件都是文化的传承"</td>
+                                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="border border-gray-200 px-4 py-2">5</td>
+                                                    <td class="border border-gray-200 px-4 py-2">产品展示和购买信息</td>
+                                                    <td class="border border-gray-200 px-4 py-2">壮族音乐高潮部分</td>
+                                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    <div class="mb-6">
+                                        <h5 class="font-medium mb-2">拍摄建议</h5>
+                                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                            <li>使用微距镜头拍摄壮锦细节，展现纹理和色彩</li>
+                                            <li>模特选择多样化，展示不同体型穿着效果</li>
+                                            <li>加入一些壮族元素作为背景，增强文化氛围</li>
+                                            <li>转场效果要流畅，特别是壮锦到T恤的幻化过程</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 文化知识科普 -->
+    <section id="cultural-knowledge" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">文化知识科普</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">了解桂林非遗与山水文化的历史、工艺和故事</p>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="card p-6 md:p-8 shadow-lg">
+                    <div class="mb-6">
+                        <label for="knowledge-question" class="block text-gray-700 font-medium mb-2">您想了解什么？</label>
+                        <div class="flex flex-col md:flex-row gap-4">
+                            <input type="text" id="knowledge-question" class="input-primary flex-grow" placeholder="例如：壮锦的历史，漓江山水的美学，桂林米粉的制作工艺，刘三姐的传说">
+                            <button id="ask-btn" class="btn-primary whitespace-nowrap">
+                                <i class="fa fa-question-circle mr-2"></i>提问
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">热门问题</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <button class="border border-gray-200 rounded-lg p-4 text-left hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 popular-question" data-question="壮锦的历史和文化意义是什么？">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-question text-primary"></i>
+                                    </div>
+                                    <span>壮锦的历史和文化意义是什么？</span>
+                                </div>
+                            </button>
+                            
+                            <button class="border border-gray-200 rounded-lg p-4 text-left hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 popular-question" data-question="漓江山水为什么如此独特？">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-question text-primary"></i>
+                                    </div>
+                                    <span>漓江山水为什么如此独特？</span>
+                                </div>
+                            </button>
+                            
+                            <button class="border border-gray-200 rounded-lg p-4 text-left hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 popular-question" data-question="桂林米粉的制作工艺有哪些特点？">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-question text-primary"></i>
+                                    </div>
+                                    <span>桂林米粉的制作工艺有哪些特点？</span>
+                                </div>
+                            </button>
+                            
+                            <button class="border border-gray-200 rounded-lg p-4 text-left hover:border-primary hover:bg-primary hover:bg-opacity-5 transition-all duration-300 popular-question" data-question="刘三姐的传说故事是怎样的？">
+                                <div class="flex items-center">
+                                    <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-3">
+                                        <i class="fa fa-question text-primary"></i>
+                                    </div>
+                                    <span>刘三姐的传说故事是怎样的？</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 知识问答结果 -->
+                <div id="knowledge-result" class="mt-8 hidden">
+                    <div class="card overflow-hidden">
+                        <div class="bg-gray-100 px-6 py-4 border-b border-gray-200">
+                            <h3 class="font-bold text-lg" id="knowledge-question-title">壮锦的历史和文化意义是什么？</h3>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="prose max-w-none">
+                                <div class="flex items-start mb-6">
+                                    <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                        <i class="fa fa-book text-primary text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">
+                                            壮锦是壮族传统手工艺织品，历史悠久，可追溯至汉代。它以其色彩鲜艳、图案精美、工艺精湛而闻名于世，被誉为"中国四大名锦"之一。
+                                        </p>
+                                        <p class="text-gray-600 mt-3">
+                                            壮锦的制作工艺非常复杂，需要经过选棉、弹棉、纺线、染色、络线、经线、挑花、织布等多道工序。每一件壮锦都是壮族妇女智慧和勤劳的结晶，体现了壮族人民对美好生活的向往和追求。
+                                        </p>
+                                        <p class="text-gray-600 mt-3">
+                                            在文化意义上，壮锦不仅是一种实用的生活用品，更是壮族文化的重要载体。它的图案多取材于壮族人民的生产生活和自然环境，如花鸟鱼虫、山水风光等，反映了壮族人民的审美情趣和价值观念。同时，壮锦也是壮族人民表达情感、传递信息的重要方式，在壮族的婚姻、节日等重要场合都有着特殊的意义。
+                                        </p>
+                                        <p class="text-gray-600 mt-3">
+                                            2006年，壮锦被列入第一批国家级非物质文化遗产名录，得到了更好的保护和传承。如今，壮锦不仅在国内享有盛誉，还走出国门，成为中国传统文化的重要代表之一。
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                                    <h4 class="font-medium mb-2">壮锦小知识</h4>
+                                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                        <li>壮锦的主要产地在广西的忻城、宾阳、上林等地</li>
+                                        <li>传统壮锦以棉线为主要原料，现在也会使用丝线、人造纤维等</li>
+                                        <li>壮锦的图案多采用对称、重复的几何纹样，色彩以红、蓝、绿、黄为主</li>
+                                        <li>制作一件普通的壮锦需要花费数天甚至数月的时间</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <img src="https://p3-doubao-search-sign.byteimg.com/labis/14a916e795c8927b286a481385e2d4a8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=HZBeopYLyrokvIFtKHK1gJP%2FQlQ%3D" alt="壮锦纹样" class="w-full h-40 object-cover rounded-lg">
+                                    <img src="https://p11-doubao-search-sign.byteimg.com/labis/81a06396a48caeb37fd1507fc0e23e01~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=iWz0TQQZVnL7C4Zg9xbngu5Yj%2FY%3D" alt="壮锦纹样" class="w-full h-40 object-cover rounded-lg">
+                                    <img src="https://p26-doubao-search-sign.byteimg.com/labis/086d73e12283347a128cd5a573da07e8~tplv-be4g95zd3a-image.jpeg?lk3s=feb11e32&x-expires=1791354041&x-signature=nZX4oPvE%2FsaDhm9NW%2BV8tkhlEPg%3D" alt="壮锦纹样" class="w-full h-40 object-cover rounded-lg">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品社区 -->
+    <section id="community" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-4">作品社区</h2>
+            <p class="text-gray-600 text-center mb-12 max-w-3xl mx-auto">分享您的创意作品，与其他创作者交流灵感</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 作品1 -->
+                <div class="card card-hover">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/468d58ce678f4fe080e2f4406481a429~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394073&x-signature=gnwmHn4wFzNtD6LUyer17pZpneM%3D" alt="壮锦T恤设计" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">壮锦纹样现代T恤</h3>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="fa fa-heart-o"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-primary transition-colors">
+                                    <i class="fa fa-bookmark-o"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">传统壮锦纹样与现代时尚的完美融合，展现民族文化的独特魅力。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2"></div>
+                                <span class="text-sm text-gray-600">创意设计师</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">壮锦</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">T恤</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品2 -->
+                <div class="card card-hover">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e15b917f8bdd40a7a9e936a9d747b89b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394074&x-signature=IG8fMgKx0eXbc3d2085fhQ84PPk%3D" alt="漓江山水赛博朋克" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">漓江山水赛博朋克</h3>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="fa fa-heart-o"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-primary transition-colors">
+                                    <i class="fa fa-bookmark-o"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">传统山水与未来科技的碰撞，打造出独特的视觉体验。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2"></div>
+                                <span class="text-sm text-gray-600">数字艺术家</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">漓江</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">赛博朋克</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品3 -->
+                <div class="card card-hover">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/0f1514c750a644699d7f512b62061927~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394068&x-signature=9bFk7Rl3xM7mOcEg7qFduT9Cag0%3D" alt="桂林米粉插画" class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h3 class="text-xl font-bold">桂林米粉美食插画</h3>
+                            <div class="flex space-x-2">
+                                <button class="text-gray-400 hover:text-red-500 transition-colors">
+                                    <i class="fa fa-heart-o"></i>
+                                </button>
+                                <button class="text-gray-400 hover:text-primary transition-colors">
+                                    <i class="fa fa-bookmark-o"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mb-4">清新可爱的插画风格，展现桂林米粉的诱人魅力。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 bg-gray-200 rounded-full mr-2"></div>
+                                <span class="text-sm text-gray-600">插画师</span>
+                            </div>
+                            <div class="flex space-x-3">
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">米粉</span>
+                                <span class="px-2 py-1 bg-gray-100 text-gray-700 rounded-full text-xs">插画</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button class="btn-outline">
+                    <i class="fa fa-th-large mr-2"></i>查看更多作品
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部区域 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-guilin-green to-guilin-blue rounded-lg flex items-center justify-center">
+                            <i class="fa fa-paint-brush text-white text-xl"></i>
+                        </div>
+                        <span class="text-xl font-bold">桂韵智绘</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">用AI技术赋能桂林本土文化，让传统文化以更年轻、更具创意的形式传播。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fa fa-youtube-play text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#ai-generation" class="text-gray-400 hover:text-white transition-colors">AI创意生成</a></li>
+                        <li><a href="#cultural-knowledge" class="text-gray-400 hover:text-white transition-colors">文化知识科普</a></li>
+                        <li><a href="#community" class="text-gray-400 hover:text-white transition-colors">作品社区</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">文化资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">壮锦文化</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">漓江山水</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">桂林米粉</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">刘三姐歌谣</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope-o mr-2 text-gray-400"></i>
+                            <a href="mailto:contact@guiyunai.com" class="text-gray-400 hover:text-white transition-colors">contact@guiyunai.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">+86 123 4567 8910</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker mr-2 text-gray-400"></i>
+                            <span class="text-gray-400">广西桂林市七星区</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 桂韵智绘. 保留所有权利.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">隐私政策</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">使用条款</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Cookie政策</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 模拟数据 - 用于前端演示
+        const mockData = {
+            // 设计图描述数据
+            designDescriptions: {
+                '壮锦纹样 + 现代T恤': '这款T恤设计融合了传统壮锦的菱形几何纹样与现代时尚元素，采用黑色底色突出鲜艳的壮锦图案。图案中心是一个大型菱形花纹，周围环绕着传统的壮族图腾元素，包括鸟类和花卉图案。色彩上采用了壮锦经典的红、橙、黄、蓝等鲜艳色调，展现出浓郁的民族特色。设计亮点：传统壮锦纹样与现代服饰完美融合，保留壮锦经典配色，鲜艳而不俗气，图案布局平衡，适合各种体型穿着，高品质面料，舒适透气。',
+                '漓江山水 + 赛博朋克': '这款设计将传统漓江山水与赛博朋克风格相结合，创造出独特的视觉效果。画面中，桂林的奇峰异石被霓虹灯光环绕，漓江水呈现出数字化的蓝色光芒，周围点缀着未来感十足的建筑和科技元素。色彩上采用了传统山水的青绿与赛博朋克的霓虹紫、蓝、粉等颜色，形成强烈的对比。设计亮点：传统与未来的完美融合，独特的视觉冲击力，细节丰富，适合作为海报或数字艺术作品。',
+                '刘三姐歌谣 + 歌词改编': '这款设计以刘三姐歌谣为灵感，将传统壮族音乐元素与现代设计相结合。设计中融入了刘三姐的形象和壮族传统乐器，背景是桂林的山水风光。色彩上采用了壮族传统的红、黄、蓝等鲜艳色调，整体风格既传统又现代。设计亮点：文化元素与现代设计的融合，视觉与音乐的结合，适合作为音乐专辑封面或文化宣传材料。',
+                '壮锦纹样 + 现代短裙': '这款短裙设计融合了传统壮锦的精美纹样与现代时尚元素，采用轻盈的面料制作，穿着舒适透气。图案上采用了壮锦中常见的几何图案和植物纹样，如菱形、波浪纹、莲花等，经过现代审美视角的提炼和简化，形成简洁而富有韵律感的图案。色彩搭配以壮锦中常见的红、蓝、黄、白等基础色为主，通过现代染料技术，确保色彩鲜艳且不易褪色，同时加入少量金色或银色，增加层次感和华丽感。设计亮点：传统壮锦纹样与现代服饰完美融合，保留壮锦经典配色，鲜艳而不俗气，图案布局平衡，适合各种体型穿着，高品质面料，舒适透气。'
+            },
+            // 文案数据
+            copywritings: {
+                '壮锦纹样 + 现代T恤': `
+                    <h5 class="font-medium mb-2">主标题</h5>
+                    <p class="text-xl font-bold text-guilin-green">"千年壮锦，织就时尚新章"</p>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">副标题</h5>
+                        <p class="text-lg">"传统工艺与现代设计的完美融合，每一件都是文化的传承"</p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">产品描述</h5>
+                        <p class="text-gray-600">
+                            这款壮锦纹样T恤，将广西壮族千年传统工艺与现代时尚设计相结合，每一针每一线都承载着深厚的文化底蕴。精选优质面料，舒适透气，适合日常穿着。独特的壮锦图案采用环保染料印制，色彩鲜艳持久，不易褪色。无论是搭配牛仔裤还是休闲裤，都能展现出独特的民族风情和时尚品味。
+                        </p>
+                        <p class="text-gray-600 mt-3">
+                            穿上它，不仅是一种时尚表达，更是对传统文化的传承与弘扬。让我们一起，用现代的方式，讲述古老的故事。
+                        </p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">关键词标签</h5>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#壮锦文化</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#民族时尚</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#文化传承</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#舒适透气</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#环保染料</span>
+                        </div>
+                    </div>
+                `,
+                '漓江山水 + 赛博朋克': `
+                    <h5 class="font-medium mb-2">主标题</h5>
+                    <p class="text-xl font-bold text-guilin-blue">"未来山水，科技与传统的碰撞"</p>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">副标题</h5>
+                        <p class="text-lg">"当漓江山水遇见赛博朋克，开启视觉新体验"</p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">产品描述</h5>
+                        <p class="text-gray-600">
+                            这款漓江山水赛博朋克风格的设计，将传统的桂林山水与未来科技元素完美融合。画面中，奇峰异石被霓虹灯光环绕，漓江水呈现出数字化的蓝色光芒，周围点缀着未来感十足的建筑和科技元素。色彩上采用了传统山水的青绿与赛博朋克的霓虹紫、蓝、粉等颜色，形成强烈的对比。
+                        </p>
+                        <p class="text-gray-600 mt-3">
+                            这款设计不仅展现了桂林山水的独特魅力，更通过赛博朋克元素赋予了它全新的生命力。无论是作为海报、T恤图案还是数字艺术作品，都能吸引众人的目光，成为时尚与文化的完美结合。
+                        </p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">关键词标签</h5>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#漓江山水</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#赛博朋克</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#未来科技</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#视觉冲击</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#文化创新</span>
+                        </div>
+                    </div>
+                `,
+                '壮锦纹样 + 现代短裙': `
+                    <h5 class="font-medium mb-2">主标题</h5>
+                    <p class="text-xl font-bold text-guilin-green">"千年壮锦，织就时尚新章"</p>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">副标题</h5>
+                        <p class="text-lg">"传统工艺与现代设计的完美融合，每一件都是文化的传承"</p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">产品描述</h5>
+                        <p class="text-gray-600">
+                            这款壮锦纹样短裙，将广西壮族千年传统工艺与现代时尚设计相结合，每一针每一线都承载着深厚的文化底蕴。精选轻盈柔软的棉质面料，舒适透气，适合日常穿着。独特的壮锦图案采用环保染料印制，色彩鲜艳持久，不易褪色。无论是搭配T恤还是衬衫，都能展现出独特的民族风情和时尚品味。
+                        </p>
+                        <p class="text-gray-600 mt-3">
+                            穿上它，不仅是一种时尚表达，更是对传统文化的传承与弘扬。让我们一起，用现代的方式，讲述古老的故事。
+                        </p>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">关键词标签</h5>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#壮锦文化</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#民族时尚</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#文化传承</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#舒适透气</span>
+                            <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#环保染料</span>
+                        </div>
+                    </div>
+                `
+            },
+            // 脚本数据
+            scripts: {
+                '壮锦纹样 + 现代T恤': `
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">基本信息</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>时长：30秒</li>
+                            <li>风格：时尚、文化、传承</li>
+                            <li>色调：鲜艳的壮锦配色，以红、橙、黄、蓝为主</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">分镜脚本</h5>
+                        <table class="min-w-full border border-gray-200">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="border border-gray-200 px-4 py-2 text-left">镜头</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">画面内容</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">旁白/音乐</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">时长</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">1</td>
+                                    <td class="border border-gray-200 px-4 py-2">特写：传统壮锦织物的细节纹理</td>
+                                    <td class="border border-gray-200 px-4 py-2">壮族传统音乐前奏</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">2</td>
+                                    <td class="border border-gray-200 px-4 py-2">过渡：壮锦图案幻化为T恤设计图</td>
+                                    <td class="border border-gray-200 px-4 py-2">"千年壮锦，织就时尚新章"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">3</td>
+                                    <td class="border border-gray-200 px-4 py-2">模特穿着壮锦T恤走秀</td>
+                                    <td class="border border-gray-200 px-4 py-2">"传统工艺与现代设计的完美融合"</td>
+                                    <td class="border border-gray-200 px-4 py-2">10秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">4</td>
+                                    <td class="border border-gray-200 px-4 py-2">特写：T恤细节和面料质感</td>
+                                    <td class="border border-gray-200 px-4 py-2">"每一件都是文化的传承"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">5</td>
+                                    <td class="border border-gray-200 px-4 py-2">产品展示和购买信息</td>
+                                    <td class="border border-gray-200 px-4 py-2">壮族音乐高潮部分</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">拍摄建议</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>使用微距镜头拍摄壮锦细节，展现纹理和色彩</li>
+                            <li>模特选择多样化，展示不同体型穿着效果</li>
+                            <li>加入一些壮族元素作为背景，增强文化氛围</li>
+                            <li>转场效果要流畅，特别是壮锦到T恤的幻化过程</li>
+                        </ul>
+                    </div>
+                `,
+                '漓江山水 + 赛博朋克': `
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">基本信息</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>时长：35秒</li>
+                            <li>风格：科幻、未来、传统</li>
+                            <li>色调：霓虹蓝、紫色为主，搭配传统山水青绿</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">分镜脚本</h5>
+                        <table class="min-w-full border border-gray-200">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="border border-gray-200 px-4 py-2 text-left">镜头</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">画面内容</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">旁白/音乐</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">时长</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">1</td>
+                                    <td class="border border-gray-200 px-4 py-2">远景：传统漓江山水风光</td>
+                                    <td class="border border-gray-200 px-4 py-2">古典音乐前奏</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">2</td>
+                                    <td class="border border-gray-200 px-4 py-2">过渡：山水逐渐被霓虹灯光覆盖</td>
+                                    <td class="border border-gray-200 px-4 py-2">"当传统遇见未来"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">3</td>
+                                    <td class="border border-gray-200 px-4 py-2">中景：赛博朋克风格的漓江山水</td>
+                                    <td class="border border-gray-200 px-4 py-2">"漓江山水，未来已来"</td>
+                                    <td class="border border-gray-200 px-4 py-2">10秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">4</td>
+                                    <td class="border border-gray-200 px-4 py-2">特写：细节元素，如霓虹灯光、数字效果</td>
+                                    <td class="border border-gray-200 px-4 py-2">"科技与传统的完美融合"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">5</td>
+                                    <td class="border border-gray-200 px-4 py-2">产品展示和设计理念</td>
+                                    <td class="border border-gray-200 px-4 py-2">电子音乐高潮</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">6</td>
+                                    <td class="border border-gray-200 px-4 py-2">结尾：传统与未来元素的和谐共存</td>
+                                    <td class="border border-gray-200 px-4 py-2">"文化传承，创新未来"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">拍摄建议</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>使用无人机拍摄漓江山水的远景</li>
+                            <li>后期特效处理，添加霓虹灯光和数字效果</li>
+                            <li>音乐选择古典与电子音乐的结合</li>
+                            <li>转场效果要流畅，体现传统到未来的过渡</li>
+                        </ul>
+                    </div>
+                `,
+                '壮锦纹样 + 现代短裙': `
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">基本信息</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>时长：30秒</li>
+                            <li>风格：时尚、文化、传承</li>
+                            <li>色调：鲜艳的壮锦配色，以红、橙、黄、蓝为主</li>
+                        </ul>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">分镜脚本</h5>
+                        <table class="min-w-full border border-gray-200">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="border border-gray-200 px-4 py-2 text-left">镜头</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">画面内容</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">旁白/音乐</th>
+                                    <th class="border border-gray-200 px-4 py-2 text-left">时长</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">1</td>
+                                    <td class="border border-gray-200 px-4 py-2">特写：传统壮锦织物的细节纹理</td>
+                                    <td class="border border-gray-200 px-4 py-2">壮族传统音乐前奏</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">2</td>
+                                    <td class="border border-gray-200 px-4 py-2">过渡：壮锦图案幻化为短裙设计图</td>
+                                    <td class="border border-gray-200 px-4 py-2">"千年壮锦，织就时尚新章"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">3</td>
+                                    <td class="border border-gray-200 px-4 py-2">模特穿着壮锦短裙走秀</td>
+                                    <td class="border border-gray-200 px-4 py-2">"传统工艺与现代设计的完美融合"</td>
+                                    <td class="border border-gray-200 px-4 py-2">10秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">4</td>
+                                    <td class="border border-gray-200 px-4 py-2">特写：短裙细节和面料质感</td>
+                                    <td class="border border-gray-200 px-4 py-2">"每一件都是文化的传承"</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-gray-200 px-4 py-2">5</td>
+                                    <td class="border border-gray-200 px-4 py-2">产品展示和购买信息</td>
+                                    <td class="border border-gray-200 px-4 py-2">壮族音乐高潮部分</td>
+                                    <td class="border border-gray-200 px-4 py-2">5秒</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mb-6">
+                        <h5 class="font-medium mb-2">拍摄建议</h5>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>使用微距镜头拍摄壮锦细节，展现纹理和色彩</li>
+                            <li>模特选择多样化，展示不同体型穿着效果</li>
+                            <li>加入一些壮族元素作为背景，增强文化氛围</li>
+                            <li>转场效果要流畅，特别是壮锦到短裙的幻化过程</li>
+                        </ul>
+                    </div>
+                `
+            },
+            // 知识问答数据
+            knowledge: {
+                '壮锦的历史和文化意义是什么？': `
+                    <p class="text-gray-600">
+                        壮锦是壮族传统手工艺织品，历史悠久，可追溯至汉代。它以其色彩鲜艳、图案精美、工艺精湛而闻名于世，被誉为"中国四大名锦"之一。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        壮锦的制作工艺非常复杂，需要经过选棉、弹棉、纺线、染色、络线、经线、挑花、织布等多道工序。每一件壮锦都是壮族妇女智慧和勤劳的结晶，体现了壮族人民对美好生活的向往和追求。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        在文化意义上，壮锦不仅是一种实用的生活用品，更是壮族文化的重要载体。它的图案多取材于壮族人民的生产生活和自然环境，如花鸟鱼虫、山水风光等，反映了壮族人民的审美情趣和价值观念。同时，壮锦也是壮族人民表达情感、传递信息的重要方式，在壮族的婚姻、节日等重要场合都有着特殊的意义。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        2006年，壮锦被列入第一批国家级非物质文化遗产名录，得到了更好的保护和传承。如今，壮锦不仅在国内享有盛誉，还走出国门，成为中国传统文化的重要代表之一。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-medium mb-2">壮锦小知识</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>壮锦的主要产地在广西的忻城、宾阳、上林等地</li>
+                            <li>传统壮锦以棉线为主要原料，现在也会使用丝线、人造纤维等</li>
+                            <li>壮锦的图案多采用对称、重复的几何纹样，色彩以红、蓝、绿、黄为主</li>
+                            <li>制作一件普通的壮锦需要花费数天甚至数月的时间</li>
+                        </ul>
+                    </div>
+                `,
+                '漓江山水为什么如此独特？': `
+                    <p class="text-gray-600">
+                        漓江山水以其独特的喀斯特地貌而闻名于世，被誉为"桂林山水甲天下"。这里的山峰形态各异，有的像竹笋，有的像驼峰，有的像屏风，构成了一幅天然的山水画卷。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        漓江山水的独特之处在于其山与水的完美结合。漓江的水清澈见底，两岸的山峰倒映在水中，形成了"山在水中，水在山中"的奇妙景观。此外，漓江山水还具有丰富的文化内涵，自古以来就是文人墨客吟诗作画的灵感源泉。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        从地质角度来看，漓江山水的形成是由于地壳运动和流水侵蚀的共同作用。这里的石灰岩地层经过长期的风化和侵蚀，形成了独特的喀斯特地貌，包括峰林、溶洞、地下河等景观。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        漓江山水不仅是自然奇观，也是中国传统文化的重要组成部分。它体现了中国人对自然美的独特理解和追求，是人与自然和谐相处的典范。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-medium mb-2">漓江山水小知识</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>漓江全长约164公里，流经桂林、阳朔等地</li>
+                            <li>最佳游览季节是4-10月，此时水位适宜，景色最美</li>
+                            <li>漓江山水已被列入世界自然遗产名录</li>
+                            <li>著名的景点包括象鼻山、伏波山、叠彩山等</li>
+                        </ul>
+                    </div>
+                `,
+                '桂林米粉的制作工艺有哪些特点？': `
+                    <p class="text-gray-600">
+                        桂林米粉是桂林的特色美食，以其独特的制作工艺和口感而闻名。其制作过程包括选米、泡米、磨浆、蒸粉、切粉等多道工序，每一道工序都有严格的要求。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        首先，选用优质的大米，经过长时间的浸泡，使其充分吸水。然后，将泡好的大米磨成细腻的米浆，再将米浆蒸制成薄片状的粉皮，最后将粉皮切成均匀的条状。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        桂林米粉的汤底也是其特色之一，通常用猪骨、牛骨、鸡骨等熬制而成，加入各种香料和调料，口感鲜美醇厚。食用时，将米粉放入碗中，加入汤底、配菜和调料，搅拌均匀即可。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        桂林米粉的特点是口感细腻、柔韧有弹性，汤底鲜美，配菜丰富。它不仅是桂林人的日常早餐，也是游客必尝的特色美食。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-medium mb-2">桂林米粉小知识</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>桂林米粉的历史可以追溯到秦始皇时期</li>
+                            <li>传统桂林米粉有卤菜粉、汤粉、炒粉等多种做法</li>
+                            <li>配菜通常包括牛肉、猪肉、酸笋、花生、葱花等</li>
+                            <li>正宗的桂林米粉讲究"三清一武"，即汤清、粉清、油清，辣椒辣</li>
+                        </ul>
+                    </div>
+                `,
+                '刘三姐的传说故事是怎样的？': `
+                    <p class="text-gray-600">
+                        刘三姐是壮族民间传说中的歌仙，她聪明伶俐，歌声优美，能歌善舞，深受壮族人民的喜爱。传说她出生在广西宜州，从小就展现出非凡的歌唱天赋。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        刘三姐的故事主要讲述了她与地主恶霸的斗争。她用歌声揭露地主的剥削和压迫，为农民群众发声。她的歌声不仅优美动听，而且富有感染力，能够打动人心。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        传说中，刘三姐与一位青年阿牛相恋，但遭到地主的反对。在地主的迫害下，刘三姐被迫跳崖自尽，化为一只歌仙鸟，继续在人间歌唱。她的故事被改编成电影、歌剧等多种艺术形式，广为流传。
+                    </p>
+                    <p class="text-gray-600 mt-3">
+                        刘三姐的传说体现了壮族人民对自由、正义和美好生活的向往，是壮族文化的重要组成部分。她的歌声成为了壮族人民的精神象征，激励着一代又一代的壮族人民。
+                    </p>
+                    <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                        <h4 class="font-medium mb-2">刘三姐小知识</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>刘三姐的传说最早见于清代的《粤西诗载》</li>
+                            <li>1961年，电影《刘三姐》的上映使她的故事传遍全国</li>
+                            <li>每年的三月三歌节，壮族人民都会纪念刘三姐</li>
+                            <li>刘三姐被列入国家级非物质文化遗产名录</li>
+                        </ul>
+                    </div>
+                `
+            }
+        };
+        
+        // 生成图像的辅助函数（使用占位图像）
+        function generateImage(prompt) {
+            // 根据输入选择不同的占位图像
+            if (prompt.includes('T恤')) {
+                return 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/468d58ce678f4fe080e2f4406481a429~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394073&x-signature=gnwmHn4wFzNtD6LUyer17pZpneM%3D';
+            } else if (prompt.includes('漓江') || prompt.includes('山水')) {
+                return 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/e15b917f8bdd40a7a9e936a9d747b89b~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394074&x-signature=IG8fMgKx0eXbc3d2085fhQ84PPk%3D';
+            } else if (prompt.includes('米粉')) {
+                return 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/0f1514c750a644699d7f512b62061927~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394068&x-signature=9bFk7Rl3xM7mOcEg7qFduT9Cag0%3D';
+            } else if (prompt.includes('短裙')) {
+                return 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/468d58ce678f4fe080e2f4406481a429~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394073&x-signature=gnwmHn4wFzNtD6LUyer17pZpneM%3D';
+            } else {
+                return 'https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/468d58ce678f4fe080e2f4406481a429~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=20260410142028797FA8F72CF2A638B765&rrcfp=f06b921b&x-expires=1778394073&x-signature=gnwmHn4wFzNtD6LUyer17pZpneM%3D';
+            }
+        }
+        
+        // 获取模拟的设计描述
+        function getDesignDescription(input) {
+            return mockData.designDescriptions[input] || '这是一个基于桂林文化的创意设计，融合了传统元素与现代风格，展现了独特的文化魅力。设计理念新颖，特点鲜明，适合作为文创产品。';
+        }
+        
+        // 获取模拟的文案
+        function getCopywriting(input) {
+            return mockData.copywritings[input] || `
+                <h5 class="font-medium mb-2">主标题</h5>
+                <p class="text-xl font-bold text-guilin-green">"创意无限，文化传承"</p>
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">副标题</h5>
+                    <p class="text-lg">"传统与现代的完美融合"</p>
+                </div>
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">产品描述</h5>
+                    <p class="text-gray-600">
+                        这款基于桂林文化的创意产品，将传统元素与现代设计相结合，展现了独特的文化魅力。产品设计新颖，质量优良，适合作为日常使用或礼品赠送。
+                    </p>
+                </div>
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">关键词标签</h5>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#桂林文化</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#创意设计</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">#文化传承</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 获取模拟的脚本
+        function getScript(input) {
+            return mockData.scripts[input] || `
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">基本信息</h5>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <li>时长：30秒</li>
+                        <li>风格：时尚、文化、创意</li>
+                        <li>色调：明亮、鲜艳</li>
+                    </ul>
+                </div>
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">分镜脚本</h5>
+                    <table class="min-w-full border border-gray-200">
+                        <thead>
+                            <tr class="bg-gray-50">
+                                <th class="border border-gray-200 px-4 py-2 text-left">镜头</th>
+                                <th class="border border-gray-200 px-4 py-2 text-left">画面内容</th>
+                                <th class="border border-gray-200 px-4 py-2 text-left">旁白/音乐</th>
+                                <th class="border border-gray-200 px-4 py-2 text-left">时长</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="border border-gray-200 px-4 py-2">1</td>
+                                <td class="border border-gray-200 px-4 py-2">产品特写</td>
+                                <td class="border border-gray-200 px-4 py-2">音乐前奏</td>
+                                <td class="border border-gray-200 px-4 py-2">5秒</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 px-4 py-2">2</td>
+                                <td class="border border-gray-200 px-4 py-2">产品使用场景</td>
+                                <td class="border border-gray-200 px-4 py-2">"创意无限"</td>
+                                <td class="border border-gray-200 px-4 py-2">10秒</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 px-4 py-2">3</td>
+                                <td class="border border-gray-200 px-4 py-2">产品细节</td>
+                                <td class="border border-gray-200 px-4 py-2">"文化传承"</td>
+                                <td class="border border-gray-200 px-4 py-2">10秒</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-gray-200 px-4 py-2">4</td>
+                                <td class="border border-gray-200 px-4 py-2">产品展示和购买信息</td>
+                                <td class="border border-gray-200 px-4 py-2">音乐高潮</td>
+                                <td class="border border-gray-200 px-4 py-2">5秒</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mb-6">
+                    <h5 class="font-medium mb-2">拍摄建议</h5>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <li>使用专业相机拍摄，确保画面清晰</li>
+                        <li>选择合适的背景，突出产品特点</li>
+                        <li>音乐选择要与产品风格匹配</li>
+                        <li>后期剪辑要流畅，突出产品亮点</li>
+                    </ul>
+                </div>
+            `;
+        }
+        
+        // 获取模拟的知识回答
+        function getKnowledgeAnswer(question) {
+            return mockData.knowledge[question] || `
+                <p class="text-gray-600">
+                    关于这个问题，我可以为您提供详细的回答。桂林文化历史悠久，内涵丰富，包括壮锦、漓江山水、桂林米粉、刘三姐歌谣等多个方面。
+                </p>
+                <p class="text-gray-600 mt-3">
+                    这些文化元素不仅是桂林的宝贵财富，也是中国传统文化的重要组成部分。它们展现了桂林人民的智慧和创造力，是中华民族优秀传统文化的瑰宝。
+                </p>
+                <div class="bg-gray-50 p-4 rounded-lg mb-6">
+                    <h4 class="font-medium mb-2">相关知识</h4>
+                    <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <li>桂林文化具有独特的地域特色</li>
+                        <li>桂林文化融合了多种民族元素</li>
+                        <li>桂林文化在历史发展中不断创新</li>
+                        <li>桂林文化是中华民族文化的重要组成部分</li>
+                    </ul>
+                </div>
+            `;
+        }
+        
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 创意类型选择
+        document.querySelectorAll('.creative-type').forEach(type => {
+            type.addEventListener('click', function() {
+                document.querySelectorAll('.creative-type').forEach(t => {
+                    t.classList.remove('active', 'border-primary', 'bg-primary', 'bg-opacity-5');
+                    t.classList.add('border-gray-200');
+                });
+                this.classList.add('active', 'border-primary', 'bg-primary', 'bg-opacity-5');
+                this.classList.remove('border-gray-200');
+                
+                const type = this.getAttribute('data-type');
+                document.querySelectorAll('.result-type').forEach(result => {
+                    result.classList.add('hidden');
+                });
+                document.getElementById(`${type}-result`).classList.remove('hidden');
+            });
+        });
+        
+        // 文化元素选择
+        document.querySelectorAll('.cultural-element').forEach(element => {
+            element.addEventListener('click', function() {
+                this.classList.toggle('active');
+                if (this.classList.contains('active')) {
+                    this.classList.remove('bg-gray-100', 'text-gray-700');
+                    this.classList.add('bg-guilin-green', 'bg-opacity-10', 'text-guilin-green');
+                } else {
+                    this.classList.add('bg-gray-100', 'text-gray-700');
+                    this.classList.remove('bg-guilin-green', 'bg-opacity-10', 'text-guilin-green');
+                }
+            });
+        });
+        
+        // 生成创意按钮点击事件
+        document.getElementById('generate-btn').addEventListener('click', function() {
+            const creativeInput = document.getElementById('creative-input').value.trim();
+            if (!creativeInput) {
+                alert('请输入创意关键词');
+                return;
+            }
+            
+            // 获取选中的创意类型和文化元素
+            const selectedType = document.querySelector('.creative-type.active').getAttribute('data-type');
+            const selectedElements = Array.from(document.querySelectorAll('.cultural-element.active')).map(el => el.getAttribute('data-element'));
+            
+            // 显示加载状态
+            this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>生成中...';
+            this.disabled = true;
+            
+            // 模拟生成过程
+            setTimeout(() => {
+                try {
+                    // 根据创意类型生成内容
+                    if (selectedType === 'design') {
+                        // 生成设计图
+                        const imagePrompt = `创建一个基于桂林文化的创意设计，包含以下元素：${creativeInput}。风格要现代、美观，适合作为文创产品。`;
+                        const imageUrl = generateImage(imagePrompt);
+                        
+                        // 生成设计描述
+                        const designDescription = getDesignDescription(creativeInput);
+                        
+                        // 更新结果
+                        document.getElementById('generated-image').src = imageUrl;
+                        document.querySelector('#design-result h4').textContent = creativeInput;
+                        document.querySelector('#design-result p').textContent = designDescription;
+                    } else if (selectedType === 'copywriting') {
+                        // 生成文案
+                        const copywritingContent = getCopywriting(creativeInput);
+                        
+                        // 更新结果
+                        document.querySelector('#copywriting-result').innerHTML = `
+                            <div class="prose max-w-none">
+                                <h4 class="font-bold text-lg mb-3">${creativeInput} 宣传文案</h4>
+                                ${copywritingContent}
+                            </div>
+                        `;
+                    } else if (selectedType === 'script') {
+                        // 生成脚本
+                        const scriptContent = getScript(creativeInput);
+                        
+                        // 更新结果
+                        document.querySelector('#script-result').innerHTML = `
+                            <div class="prose max-w-none">
+                                <h4 class="font-bold text-lg mb-3">${creativeInput} 短视频脚本</h4>
+                                ${scriptContent}
+                            </div>
+                        `;
+                    }
+                    
+                    // 显示结果区域
+                    document.getElementById('generation-result').classList.remove('hidden');
+                    
+                    // 滚动到结果区域
+                    document.getElementById('generation-result').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } catch (error) {
+                    alert('生成失败，请稍后重试。错误信息：' + error.message);
+                    console.error('生成创意错误:', error);
+                } finally {
+                    // 恢复按钮状态
+                    this.innerHTML = '<i class="fa fa-magic mr-2"></i>生成创意';
+                    this.disabled = false;
+                }
+            }, 1000); // 模拟1秒的生成时间
+        });
+        
+        // 热门问题点击事件
+        document.querySelectorAll('.popular-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const questionText = this.getAttribute('data-question');
+                document.getElementById('knowledge-question').value = questionText;
+                document.getElementById('knowledge-question-title').textContent = questionText;
+                
+                // 触发提问按钮点击事件
+                document.getElementById('ask-btn').click();
+            });
+        });
+        
+        // 提问按钮点击事件
+        document.getElementById('ask-btn').addEventListener('click', function() {
+            const questionInput = document.getElementById('knowledge-question').value.trim();
+            if (!questionInput) {
+                alert('请输入您的问题');
+                return;
+            }
+            
+            // 更新问题标题
+            document.getElementById('knowledge-question-title').textContent = questionInput;
+            
+            // 显示加载状态
+            this.innerHTML = '<i class="fa fa-spinner fa-spin mr-2"></i>搜索中...';
+            this.disabled = true;
+            
+            // 模拟生成过程
+            setTimeout(() => {
+                try {
+                    // 获取模拟的知识回答
+                    const knowledgeContent = getKnowledgeAnswer(questionInput);
+                    
+                    // 更新结果
+                    document.querySelector('#knowledge-result .prose').innerHTML = `
+                        <div class="flex items-start mb-6">
+                            <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fa fa-book text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                ${knowledgeContent}
+                            </div>
+                        </div>
+                    `;
+                    
+                    // 显示结果区域
+                    document.getElementById('knowledge-result').classList.remove('hidden');
+                    
+                    // 滚动到结果区域
+                    document.getElementById('knowledge-result').scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                } catch (error) {
+                    alert('获取回答失败，请稍后重试。错误信息：' + error.message);
+                    console.error('获取知识错误:', error);
+                } finally {
+                    // 恢复按钮状态
+                    this.innerHTML = '<i class="fa fa-question-circle mr-2"></i>提问';
+                    this.disabled = false;
+                }
+            }, 1000); // 模拟1秒的搜索时间
+        });
+        
+        // 分享按钮点击事件
+        document.getElementById('share-btn').addEventListener('click', function() {
+            alert('分享功能即将上线，敬请期待！');
+        });
+        
+        // 保存按钮点击事件
+        document.getElementById('save-btn').addEventListener('click', function() {
+            alert('保存功能即将上线，敬请期待！');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // 如果是移动端，点击后关闭菜单
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
